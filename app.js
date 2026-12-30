@@ -1,12 +1,12 @@
 'use strict';
-// Set these to the real gift before sharing. Relative URLs are supported.
+// Asset paths are relative to the invitation page.
 const CONFIG = {
   musicUrl: 'assets/iowa-mayaki-soft.mp3',
   laterMusicUrl: 'assets/later-song-soft.mp3',
   certificateImage: '',
   certificateUrl: '',
-  certificateFile: 'assets/test-certificate.pdf',
-  certificateIsTest: true,
+  certificateFile: 'assets/gift-certificate.pdf',
+  certificateIsTest: false,
   // Public Formspree form URL; never put mail passwords or private API keys here.
   downloadNotificationEndpoint: 'https://formspree.io/f/mjyglneq'
 };
@@ -17,7 +17,7 @@ const descriptions = [
   'Хочу пригласить тебя на кулинарный мастер-класс. Выберем что-нибудь интересное и приготовим вкусный ужин вместе.',
   'Но самое важное… Это подарок тебе, и только тебе решать, как им воспользоваться. Ты можешь пойти со мной, с кем-то другим или выбрать удобное время для себя. Никаких обязательств и ожиданий. Просто приятный опыт и новые впечатления.',
   'Пусть в твоей жизни будет больше приятных моментов, новых впечатлений и вкусных открытий.',
-  'Всему своё время. Справка: корень солодки содержит глицирризиновую кислоту. Она обладает противовоспалительными свойствами, но в больших количествах может задерживать жидкость и повышать артериальное давление. Сертификат действует год. Есть время выбрать свой день.',
+  'Всему своё время. Справка: корень солодки содержит глицирризиновую кислоту. Она обладает противовоспалительными свойствами, но в больших количествах может задерживать жидкость и повышать артериальное давление. Сертификат действует до 30.12.2027. Есть время выбрать свой день.',
   'Когда передумаешь — возвращайся. Твоё приглашение будет ждать здесь.'
 ];
 const slides = document.querySelector('#slides');
