@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#102c20">
   <title>Для тебя · Приглашение</title>
   <link rel="preload" as="image" href="assets/screen-1-hd.png" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=button-notifications-23">
-  <script src="app.js?v=gift-pdf-24" defer></script>
+  <link rel="stylesheet" href="styles.css?v=inline-25">
+  <script src="app.js?v=inline-25" defer></script>
 </head>
 <body>
   <main class="invitation" aria-label="Приглашение на кулинарный мастер-класс">
@@ -91,9 +91,13 @@
   <dialog id="certificate" aria-labelledby="certificate-title">
     <button class="close" id="close-certificate" type="button" aria-label="Закрыть сертификат">×</button>
     <span class="eyebrow">ПОДАРОК ДЛЯ ТЕБЯ</span>
-    <h1 id="certificate-title">Кулинарный<br>мастер-класс</h1>
+    <h1 id="certificate-title"><span>Кулинарный<br>мастер-класс</span><span class="preview-title">Твой сертификат</span></h1>
     <div class="heart" aria-hidden="true">♡</div>
     <div id="certificate-content"></div>
+    <div id="certificate-preview" hidden>
+      <img class="certificate-image" alt="Подарочный сертификат на кулинарное свидание для двоих в Москве. Для просмотра данных активации можно скачать PDF.">
+      <p class="note" role="status" id="preview-message"></p>
+    </div>
     <div class="certificate-actions">
       <button class="paper-button" id="download-certificate" type="button" disabled>Скачать сертификат ↓</button>
       <button class="paper-button secondary-button" id="return" type="button">Вернуться к приглашению</button>

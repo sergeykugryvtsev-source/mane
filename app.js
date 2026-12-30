@@ -3,7 +3,7 @@
 const CONFIG = {
   musicUrl: 'assets/iowa-mayaki-soft.mp3',
   laterMusicUrl: 'assets/later-song-soft.mp3',
-  certificateImage: '',
+  certificateImage: 'assets/gift-preview.png',
   certificateUrl: '',
   certificateFile: 'assets/gift-certificate.pdf',
   certificateIsTest: false,
@@ -225,13 +225,56 @@ const dialog=document.querySelector('#certificate');
 function showCertificate(){dialog.showModal();}
 function closeCertificate(){dialog.close();}
 document.querySelector('#close-certificate').addEventListener('click',closeCertificate);
-document.querySelector('#return').addEventListener('click',closeCertificate);
+const preview = document.querySelector('#certificate-preview');
+const previewImage = preview.querySelector('img');
+const previewMessage = document.querySelector('#preview-message');
+const returnButton = document.querySelector('#return');
+const returnLabel = returnButton.textContent;
+
+function setPreview(open) {
+  preview.hidden = !open;
+  dialog.classList.toggle('viewing', open);
+  returnButton.textContent = open ? 'Назад' : returnLabel;
+  dialog.scrollTop = 0;
+  if (open) {
+    if (!previewImage.naturalWidth) {
+      previewMessage.textContent = 'Загружаем сертификат…';
+      previewImage.src = CONFIG.certificateImage;
+    }
+    returnButton.focus({preventScroll:true});
+  } else if (dialog.open) {
+    dialog.querySelector('.certificate-link')?.focus({preventScroll:true});
+  }
+}
+previewImage.onload = () => { previewMessage.textContent = ''; };
+previewImage.onerror = () => {
+  previewMessage.textContent = 'Не удалось показать сертификат. Скачай PDF кнопкой ниже.';
+};
+returnButton.addEventListener('click', () => {
+  if (preview.hidden) closeCertificate();
+  else setPreview(false);
+});
+dialog.addEventListener('close', () => setPreview(false));
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeCertificate();}});
 if(CONFIG.certificateImage||CONFIG.certificateUrl||CONFIG.certificateFile){
   const content=document.querySelector('#certificate-content');content.replaceChildren();
-  if(CONFIG.certificateImage){const img=new Image();img.src=CONFIG.certificateImage;img.alt='Подарочный сертификат';img.className='certificate-image';content.append(img);}
-  const previewUrl = CONFIG.certificateUrl || CONFIG.certificateFile;
-  if(previewUrl){const link=document.createElement('a');link.href=previewUrl;link.textContent='Открыть сертификат';link.className='certificate-link';link.target='_blank';link.rel='noopener noreferrer';content.append(link);}
+  if (CONFIG.certificateImage) {
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'certificate-link';
+    open.textContent = 'Открыть сертификат';
+    open.setAttribute('aria-controls', preview.id);
+    open.addEventListener('click', () => setPreview(true));
+    content.append(open);
+  } else {
+    const link = document.createElement('a');
+    link.href = CONFIG.certificateUrl || CONFIG.certificateFile;
+    link.textContent = 'Открыть сертификат';
+    link.className = 'certificate-link';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    content.append(link);
+  }
   if (CONFIG.certificateIsTest) {
     document.querySelector('#certificate-title').textContent = 'Проверка скачивания';
     const note = document.createElement('p');
